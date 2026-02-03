@@ -1,0 +1,79 @@
+---
+all:
+  vars:
+    normal: &normal_topic
+      partitions: 1
+      replica_factor: 1
+      state: present
+      options:
+        retention.ms: 604800
+        flush.ms: 5000
+    error: &error_topic
+      partitions: 1
+      replica_factor: 1
+      state: present
+      options:
+        retention.ms: 62899200
+        flush.ms: 5000
+
+kafka:
+  hosts:
+    kafka-dev:
+      host: 'kafka-dev.my.domain.tld'
+      port: 9092
+      auth: 'SSL'
+      cert: '/path/to/cert/file.pem'
+      ca: '/path/to/ca/file.pem'
+
+      topics:
+        - name: topic1
+          <<: *normal_topic
+
+        - name: topic1.error
+          <<: *error_topic
+
+        - name: topic2
+          <<: *normal_topic
+
+        - name: topic2.error
+          <<: *error_topic
+
+    kafka-qa:
+      host: 'kafka-dev.my.domain.tld'
+      port: 9092
+      auth: 'SSL'
+      cert: '/path/to/cert/file.pem'
+      ca: '/path/to/ca/file.pem'
+
+      topics:
+        - name: topic1
+          <<: *normal_topic
+
+        - name: topic1.error
+          <<: *error_topic
+
+        - name: topic2
+          <<: *normal_topic
+
+        - name: topic2.error
+          <<: *error_topic
+
+    kafka-prod:
+      host: 'kafka-dev.my.domain.tld'
+      port: 9092
+      auth: 'SSL'
+      cert: '/path/to/cert/file.pem'
+      ca: '/path/to/ca/file.pem'
+
+      topics:
+        - name: topic1
+          <<: *normal_topic
+
+        - name: topic1.error
+          <<: *error_topic
+
+        - name: topic2
+          <<: *normal_topic
+
+        - name: topic2.error
+          <<: *error_topic

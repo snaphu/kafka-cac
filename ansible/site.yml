@@ -1,0 +1,27 @@
+---
+- name: Site Configuration
+  hosts: all
+
+  tasks:
+    - name: Common
+      ansible.builtin.include_role:
+        name: common
+
+    - name: NTP
+      ansible.builtin.include_role:
+        name: ntp
+      when: inventory_hostname in groups["dns"]
+
+    - name: DNS
+      ansible.builtin.include_role:
+        name: dns
+      when: inventory_hostname in groups["dns"]
+
+    # - name: GPU nVidia
+    #   ansible.builtin.include_role:
+    #     name: gpu_nvidia
+
+    - name: Kubernetes
+      ansible.builtin.include_role:
+        name: kubernetes
+      when: inventory_hostname in groups["kubernetes"]
